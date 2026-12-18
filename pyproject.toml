@@ -1,0 +1,40 @@
+[project]
+name = "reset-sim"
+version = "0.1.0"
+description = "Simulation and EDA of AI subscription usage-limit resets in 2027"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "openpyxl>=3.1",
+]
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "jupytext>=1.16",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["reset_sim"]
+
+[tool.ruff]
+line-length = 79
+target-version = "py312"
+extend-exclude = ["notebooks/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["reset_sim"]
